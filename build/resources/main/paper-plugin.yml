@@ -1,0 +1,31 @@
+name: ShoutSpireEconomy
+version: '1.0.0'
+description: Medieval Fantasy Economy Plugin for ShoutSpire Server
+main: com.shoutspire.economy.ShoutSpireEconomy
+api-version: '1.21'
+author: ShoutSpire
+website: https://github.com/shoutspire/MC-ShoutSpire-Economy
+depend: [Vault]
+
+permissions:
+  shoutspire.economy.admin:
+    description: Access to all economy admin commands
+    default: op
+  shoutspire.economy.use:
+    description: Use the economy system
+    default: true
+  shoutspire.economy.bank:
+    description: Use the banking system
+    default: true
+  shoutspire.minter.give:
+    description: Give minter items to players
+    default: op
+  shoutspire.minter.use.any:
+    description: Use any minter regardless of ownership
+    default: op
+  shoutspire.minter.break.any:
+    description: Break any minter regardless of ownership
+    default: op
+  shoutspire.minter.admin:
+    description: Configure minter settings (fees, rates, lucky mint)
+    default: op

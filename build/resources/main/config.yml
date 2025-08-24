@@ -1,0 +1,181 @@
+# ShoutSpire Economy Configuration
+# Medieval Fantasy Economy Plugin
+
+# Database settings
+database:
+  # Database type: SQLITE, MYSQL
+  type: SQLITE
+  # SQLite file path (relative to plugin folder)
+  sqlite-file: "economy.db"
+  # MySQL settings (only used if type is MYSQL)
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "shoutspire_economy"
+    username: "username"
+    password: "password"
+    ssl: false
+
+# Gold Coin settings
+gold-coin:
+  # Base Minecraft item to use for gold coins
+  base-item: GOLD_NUGGET
+  # Display name for gold coins
+  display-name: "&6&lGold Coin"
+  # Lore for gold coins
+  lore:
+    - "&7A precious coin minted from"
+    - "&7pure gold. Accepted currency"
+    - "&7throughout the realm."
+    - ""
+    - "&eRight-click to deposit in bank"
+  # Custom model data for texture pack support (use "gold_coin" for string-based resource packs)
+  custom-model-data: "gold_coin"
+  # Whether gold coins should glow (enchantment effect)
+  enchanted-glow: false
+
+# Minter settings
+minter:
+  # Block type to use for minter items
+  block-type: ANVIL
+  # Display name for minter items
+  display-name: "&6&lGold Minter"
+  # Lore for minter items
+  lore:
+    - "&7A specialized device for converting"
+    - "&7gold ingots into precious coins."
+    - ""
+    - "&ePlace this block and right-click"
+    - "&ewith gold ingots to mint coins!"
+    - ""
+    - "&7Owner: &e{owner}"
+  # Custom model data for texture pack support
+  custom-model-data: 0
+  # Whether minter items should glow
+  enchanted-glow: true
+  
+  # Ownership and permissions
+  allow-public-access: true      # Allow anyone to use any minter
+  allow-break-others: false      # Allow players to break others' minters
+  
+  # Conversion rates
+  conversion:
+    # How many coins per gold ingot
+    coins-per-ingot: 10
+    # Sound to play when converting gold
+    sound: BLOCK_ANVIL_USE
+    # Visual effects when minting
+    visual-effects:
+      enabled: true
+      # Maximum number of visual coins to spawn (for performance)
+      max-coins: 10
+
+# Banking system settings
+banking:
+  # Starting balance for new players
+  starting-balance: 0
+  # Maximum balance a player can have
+  max-balance: 1000000
+  # Whether to automatically deposit gold coins on death to prevent loss
+  auto-deposit-on-death: true
+  # Whether to charge fees for banking operations
+  transaction-fees:
+    enabled: false
+    deposit-fee-percent: 0.0
+    withdrawal-fee-percent: 0.0
+  # Interest system (future feature)
+  interest:
+    enabled: false
+    rate-percent: 0.1
+    interval-hours: 24
+
+# Balance display settings
+balance-display:
+  # Display type: ACTION_BAR, BOSS_BAR, SCOREBOARD
+  type: ACTION_BAR
+  # Update interval in ticks (20 ticks = 1 second)
+  update-interval: 20
+  # Format for balance display
+  format: "&6⚜ &e{balance} Gold Coins &6⚜"
+  # Boss bar settings (only used if type is BOSS_BAR)
+  boss-bar:
+    color: YELLOW
+    style: SOLID
+    # Whether to show progress (balance as percentage of max)
+    show-progress: false
+  # Scoreboard settings (only used if type is SCOREBOARD)
+  scoreboard:
+    title: "&6&lShoutSpire Economy"
+    lines:
+      - "&7Balance:"
+      - "&e{balance} Gold Coins"
+      - ""
+      - "&7Server: &6ShoutSpire"
+
+# Economy integration settings
+economy-integration:
+  # Whether to register with Vault (if available)
+  vault-integration: true
+  # Currency symbol for Vault
+  vault-currency-symbol: "GC"
+  # Currency name (singular and plural)
+  currency-name:
+    singular: "Gold Coin"
+    plural: "Gold Coins"
+
+# Messages
+messages:
+  # General messages
+  no-permission: "&cYou don't have permission to do that!"
+  player-not-found: "&cPlayer not found!"
+  invalid-amount: "&cInvalid amount! Please enter a positive number."
+  
+  # Economy messages
+  balance: "&6Your balance: &e{currency}"
+  balance-other: "&6{player}'s balance: &e{currency}"
+  insufficient-funds: "<red>You don't have enough gold coins!</red>"
+  
+  # Banking messages
+  deposit-success: "<green>Successfully deposited <yellow>{amount} {currency}</yellow> to your bank account!</green>"
+  withdraw-success: "<green>Successfully withdrew <yellow>{amount} {currency}</yellow> from your bank account!</green>"
+  deposit-failed: "<red>Failed to deposit gold coins. Make sure you have physical coins in your inventory!</red>"
+  withdraw-failed: "<red>Failed to withdraw gold coins. Not enough space in inventory!</red>"
+  auto-deposit-death: "<yellow>Your <gold>{amount} Gold Coins</gold> were automatically deposited to your bank account upon death!</yellow>"
+  
+  # Minter messages
+  minter-created: "&aGold Minter registered successfully!"
+  minter-removed: "&aMinter removed successfully!"
+  minter-placed: "&aGold Minter placed successfully! Right-click with gold ingots to mint coins."
+  minter-broken: "&aMinter removed."
+  no-gold-items: "&cYou don't have any gold ingots to convert!"
+  must-hold-gold: "&cYou must be holding gold ingots to use the minter!"
+  cannot-mint-item: "&cYou cannot mint {item}! Gold ingots only."
+  gold-converted: "&aConverted &e{ingots} gold {ingot_text} &ato &e{coins} gold coins&a!"
+  
+  # Ownership messages
+  minter-info-owner: "&6&lYour Gold Minter\n&7Right-click with gold ingots to mint coins!"
+  minter-info-public: "&6&lGold Minter\n&7Owner: &e{owner}\n&7Right-click with gold ingots to mint coins!"
+  minter-access-denied: "&cThis minter belongs to &e{owner}&c. You don't have permission to use it!"
+  minter-break-denied: "&cYou cannot break &e{owner}'s&c minter! Only the owner can break it."
+  
+  # Admin configuration messages
+  minter-fee-set: "&aSet processing fee to &e{fee}%&a for minter &7{minter_id}"
+  minter-rate-set: "&aSet output rate to &e{rate} coins per ingot&a for minter &7{minter_id}"
+  minter-perfect-set: "&aSet perfection rate to &e{rate}%&a for minter &7{minter_id}"
+  
+  # Enhanced conversion messages (dynamically generated in code)
+  
+  # Admin messages
+  economy-reloaded: "<green>Economy configuration reloaded!</green>"
+  player-balance-set: "<green>Set {player}'s balance to <yellow>{amount} {currency}</yellow>!</green>"
+  player-balance-added: "<green>Added <yellow>{amount} {currency}</yellow> to {player}'s balance!</green>"
+  player-balance-removed: "<green>Removed <yellow>{amount} {currency}</yellow> from {player}'s balance!</green>"
+
+# Debug settings
+debug:
+  # Enable debug logging
+  enabled: false
+  # Log database operations
+  log-database: false
+  # Log balance changes
+  log-balance-changes: false
