@@ -131,6 +131,7 @@ public class EconomyCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> completions = new ArrayList<>();
         
+
         if (args.length == 1) {
             List<String> subCommands = new ArrayList<>(Arrays.asList("balance", "help"));
             
